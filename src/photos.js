@@ -23,11 +23,32 @@ function fanCards(open) {
   return Promise.allSettled(animations);
 }
 
-async function showPhoto(index) {
-  if (shuffling || index === front) return;
+async function showPhoto(index, drag) {
+  if (shuffling || (!drag && index === front)) return;
   shuffling = true;
+  let release;
+  let promotion;
   try {
-    if (!reducedMotion.matches) await fanCards(true);
+    if (!reducedMotion.matches) {
+      if (drag) {
+        const end = index === front ? 'none' : dragTransform(drag.dx + Math.sign(drag.dx) * stack.clientWidth, drag.dy);
+        release = drag.card.animate(
+          { transform: [drag.card.style.transform || 'none', end], opacity: [1, index === front ? 1 : 0] },
+          { duration: 220, easing: 'cubic-bezier(.22,.7,.3,1)', fill: 'forwards' },
+        );
+        if (index !== front) {
+          const nextCard = cards[index];
+          promotion = nextCard.animate(
+            { transform: [getComputedStyle(nextCard).transform, 'none'] },
+            { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' },
+          );
+        }
+        await Promise.allSettled(promotion ? [release.finished, promotion.finished] : [release.finished]);
+      } else {
+        await fanCards(true);
+      }
+    }
+    if (index === front) return;
     front = index;
     cards.forEach((card, position) => {
       const depth = (position - front + cards.length) % cards.length;
@@ -36,8 +57,11 @@ async function showPhoto(index) {
       else card.setAttribute('aria-hidden', 'true');
     });
     count.textContent = `${front + 1} / ${cards.length}`;
-    if (!reducedMotion.matches) await fanCards(false);
+    if (!drag && !reducedMotion.matches) await fanCards(false);
   } finally {
+    release?.cancel();
+    promotion?.cancel();
+    drag?.card.style.removeProperty('transform');
     shuffling = false;
   }
 }
@@ -49,21 +73,37 @@ function stepPhoto(direction) {
 stack.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
-  stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
+  if (!gesture) stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
 });
 
+function dragTransform(dx, dy) {
+  const rotation = Math.max(-18, Math.min(18, dx * 0.09));
+  return `translate(${dx}px, ${dy}px) rotate(${rotation}deg)`;
+}
+
 stack.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  if (shuffling || gesture || !event.isPrimary || event.button !== 0) return;
+  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, card: cards[front], dx: 0, dy: 0 };
   stack.setPointerCapture(event.pointerId);
 });
-stack.addEventListener('pointerup', event => {
+stack.addEventListener('pointermove', event => {
   if (gesture?.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x;
-  const dy = event.clientY - gesture.y;
-  gesture = undefined;
-  if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy)) return;
-  const direction = dx < 0 ? 1 : -1;
-  stepPhoto(direction);
+  gesture.dx = event.clientX - gesture.x;
+  gesture.dy = event.clientY - gesture.y;
+  if (!reducedMotion.matches) gesture.card.style.transform = dragTransform(gesture.dx, gesture.dy);
 });
-stack.addEventListener('lostpointercapture', () => { gesture = undefined; });
+
+function finishDrag(event) {
+  if (gesture?.id !== event.pointerId) return;
+  const drag = gesture;
+  gesture = undefined;
+  const { dx, dy } = drag;
+  const advance = event.type === 'pointerup' && Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy);
+  if (!advance && !drag.card.style.transform) return;
+  const next = advance ? (front + 1) % cards.length : front;
+  showPhoto(next, drag);
+}
+
+stack.addEventListener('pointerup', finishDrag);
+stack.addEventListener('lostpointercapture', finishDrag);
+stack.addEventListener('pointercancel', finishDrag);
