@@ -59,6 +59,28 @@ const start = document.querySelector('#start');
 const exploration = document.querySelector('#exploration');
 const status = document.querySelector('#graphics-status');
 const portal = document.querySelector('#portal');
+const music = document.querySelector('#garden-music');
+const musicToggle = document.querySelector('#garden-music-toggle');
+music.volume = 0.55;
+let musicEnabled = true;
+
+function setMusicEnabled(enabled) {
+  musicEnabled = enabled;
+  musicToggle.setAttribute('aria-pressed', String(enabled));
+}
+
+function playMusic() {
+  music.play().catch(error => {
+    if (error.name !== 'AbortError' && exploration.open) setMusicEnabled(false);
+  });
+}
+
+musicToggle.addEventListener('click', () => {
+  setMusicEnabled(!musicEnabled);
+  if (musicEnabled) playMusic();
+  else music.pause();
+});
+
 const preview = document.querySelector('#garden-preview');
 let worldLoading;
 let world;
@@ -95,6 +117,7 @@ start.addEventListener('click', async () => {
     lenis.stop();
     portal.hidden = false;
     exploration.showModal();
+    if (musicEnabled) playMusic();
     document.documentElement.classList.add('exploring');
     await Promise.all([loadWorld(), portalAnimation()]);
     if (!exploration.open) return;
@@ -115,6 +138,8 @@ start.addEventListener('click', async () => {
 
 document.querySelector('#exit-world').addEventListener('click', () => exploration.close());
 exploration.addEventListener('close', () => {
+  music.pause();
+  music.currentTime = 0;
   portal.hidden = true;
   world?.pause();
   document.documentElement.classList.remove('exploring');

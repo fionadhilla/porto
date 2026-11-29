@@ -35,7 +35,7 @@
       <div class="intro-content">
       <p class="eyebrow">SOFTWARE DEVELOPER</p>
       <h1 id="title">Fionadhilla<br><em>Gustriani</em></h1>
-      <p class="intro-copy" data-text="intro">I’m a Software Engineering graduate with experience building web applications and integrating object detection models.</p>
+      <p class="intro-copy" data-text="intro">I’m a Software Engineering graduate with experience building web applications, mobile application and integrating object detection models.</p>
       <div class="intro-actions">
         <button id="start" class="primary" aria-haspopup="dialog" aria-controls="exploration"><span class="button-label" data-text="explore">Start exploring</span> <span aria-hidden="true">↗</span></button>
         <a href="#tentang"><span class="button-label" data-text="view">View profile</span> <span aria-hidden="true">↓</span></a>
@@ -103,7 +103,7 @@
           <div class="portfolio-card"><dt>Front-end</dt><dd>HTML, CSS, JavaScript, TypeScript, React</dd></div>
           <div class="portfolio-card"><dt>Back-end</dt><dd>Go, PostgreSQL, REST API</dd></div>
           <div class="portfolio-card"><dt>AI</dt><dd data-text="ai">Python, object detection model integration</dd></div>
-          <div class="portfolio-card"><dt>Mobile</dt><dd>Dart, Flutter</dd></div>
+          <div class="portfolio-card"><dt>Mobile</dt><dd>Kotlin, Dart, Flutter</dd></div>
         </dl>
       </div>
     </section>
@@ -145,6 +145,8 @@
   <dialog id="exploration" aria-label="3D exploration garden" data-label="garden">
     <div id="world" aria-hidden="true"></div>
     <button id="exit-world" class="primary" autofocus><span aria-hidden="true">←</span> <span class="button-label" data-text="back">Back to portfolio</span></button>
+    <button id="garden-music-toggle" class="primary" type="button" aria-pressed="true"><span aria-hidden="true">♫</span> <span class="button-label" data-text="music">Music</span></button>
+    <audio id="garden-music" src="./src/garden-theme.wav" preload="none" loop></audio>
     <div class="map" aria-label="World map" data-label="worldMap">
       <div class="map-head"><span data-text="mapTitle">AREA MAP</span><span>N ↑</span></div>
       <canvas id="map" width="360" height="240" aria-hidden="true"></canvas>

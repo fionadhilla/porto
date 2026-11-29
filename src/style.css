@@ -135,6 +135,12 @@ nav a{color:inherit;text-decoration:none}
 #exit-world{position:absolute;z-index:2;top:18px;left:18px}
 #exit-world span{margin:0 5px 0 0}
 #exit-world .button-label{margin:0}
+#garden-music-toggle{position:absolute;z-index:2;top:18px;right:18px}
+#garden-music-toggle span{margin:0}
+#garden-music-toggle[aria-pressed="false"]{background:#fff5fb;color:var(--accent);border-color:#af669248}
+@media(max-width:420px){
+  #exit-world,#garden-music-toggle{font-size:13px;padding:10px 12px}
+}
 #portal{
   position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:28px;
   color:#fff8fc;background:radial-gradient(circle at center,#9e326c,#512a5c 48%,#2f1e40);
