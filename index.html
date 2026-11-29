@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9e5f1">
+  <meta name="description" content="Fionadhilla Gustriani’s 3D portfolio. Software Engineering graduate with experience in full-stack development, front-end engineering, and AI integration." data-content="description">
+  <title>Fionadhilla Gustriani — Portfolio</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="splash" aria-hidden="true" hidden>
+    <div class="splash-brand">
+      <span class="splash-flower">✿</span>
+      <span>Fionadhilla <em>Gustriani</em></span>
+    </div>
+  </div>
+  <header class="top" id="atas">
+    <a class="brand" href="#atas"><span class="logo" aria-hidden="true">✿</span> FIONADHILLA</a>
+    <nav aria-label="Portfolio navigation" data-label="navigation">
+      <a href="#tentang" data-text="about">About</a>
+      <a href="#pengalaman" data-text="experience">Experience</a>
+      <a href="#skill" data-text="skills">Skills</a>
+      <a href="#kontak" data-text="contact">Contact</a>
+    </nav>
+    <button id="language" class="language-switch" role="switch" aria-checked="false" aria-label="Bahasa Indonesia">
+      <span aria-hidden="true">EN</span><span aria-hidden="true">ID</span>
+    </button>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <canvas id="garden-preview" aria-hidden="true"></canvas>
+      <div class="intro-content">
+      <p class="eyebrow">SOFTWARE DEVELOPER</p>
+      <h1 id="title">Fionadhilla<br><em>Gustriani</em></h1>
+      <p class="intro-copy" data-text="intro">I’m a Software Engineering graduate with experience building web applications and integrating object detection models.</p>
+      <div class="intro-actions">
+        <button id="start" class="primary" aria-haspopup="dialog" aria-controls="exploration"><span class="button-label" data-text="explore">Start exploring</span> <span aria-hidden="true">↗</span></button>
+        <a href="#tentang"><span class="button-label" data-text="view">View profile</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="graphics-status" role="status" data-text="error" hidden></p>
+      </div>
+    </section>
+    <section class="portfolio-section" id="tentang" aria-labelledby="tentang-title">
+      <h2 id="tentang-title" data-text="aboutMe">About me</h2>
+      <div class="section-content">
+        <p data-text="bio">I’m Fionadhilla Gustriani, a Software Engineering graduate from Telkom University (2022–2026).</p>
+        <dl>
+          <dt data-text="teaching">Teaching Assistant · 2024–2026</dt>
+          <dd data-text="teachingDetail">Guided students in Informatics lab sessions, explained programming concepts, and helped troubleshoot technical issues.</dd>
+          <dt>Study Group Advanced Machine Learning · 2024–2026</dt>
+          <dd data-text="studyDetail">Explored machine learning and deep learning through discussions and collaborative projects.</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="portfolio-section" id="pengalaman" aria-labelledby="pengalaman-title">
+      <h2 id="pengalaman-title" data-text="experience">Experience</h2>
+      <div class="section-content">
+        <dl class="experience-list">
+          <div class="portfolio-card">
+            <dt>Full-Stack Developer · Universitas Pertamina · 2026</dt>
+            <dd data-text="fullStack">Built features for catering requests, budget management, and expense reporting using React, TypeScript, Go, and PostgreSQL. Integrated REST APIs, SSO, and role-based access control.</dd>
+          </div>
+          <div class="portfolio-card">
+            <dt>Front-end Engineering · PuTI Telkom University · 2025–2026</dt>
+            <dd data-text="monitoring">Integrated 10 object detection models and built a responsive monitoring and visualization interface with JavaScript and HTML.</dd>
+          </div>
+          <div class="portfolio-card">
+            <dt>Front-end &amp; AI Engineering · Surveillance Sys x Pindad · 2025</dt>
+            <dd data-text="surveillance">Integrated object detection models and worked on the monitoring interface.</dd>
+          </div>
+          <div class="portfolio-card">
+            <dt data-text="award">First Place, Motionhack 3.0 · 2024</dt>
+            <dd data-text="awardDetail">Won an internal mobile development competition using Dart and Flutter.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section class="portfolio-section" id="skill" aria-labelledby="skill-title">
+      <h2 id="skill-title" data-text="skills">Skills</h2>
+      <div class="section-content">
+        <dl class="skills">
+          <div class="portfolio-card"><dt>Front-end</dt><dd>HTML, CSS, JavaScript, TypeScript, React</dd></div>
+          <div class="portfolio-card"><dt>Back-end</dt><dd>Go, PostgreSQL, REST API</dd></div>
+          <div class="portfolio-card"><dt>AI</dt><dd data-text="ai">Python, object detection model integration</dd></div>
+          <div class="portfolio-card"><dt>Mobile</dt><dd>Dart, Flutter</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="portfolio-section" id="kontak" aria-labelledby="kontak-title">
+      <h2 id="kontak-title" data-text="contact">Contact</h2>
+      <div class="section-content">
+        <p data-text="contactDetail">For work or collaboration, reach out by email or LinkedIn. You can find my code and repositories on GitHub.</p>
+        <ul class="contact-links">
+          <li><a href="mailto:fionadhillagustriani17@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/fionadhillagustriani/">LinkedIn</a></li>
+          <li><a href="https://github.com/fionadhilla">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <dialog id="exploration" aria-label="3D exploration garden" data-label="garden">
+    <div id="world" aria-hidden="true"></div>
+    <button id="exit-world" class="primary" autofocus><span aria-hidden="true">←</span> <span class="button-label" data-text="back">Back to portfolio</span></button>
+    <div class="map" aria-label="World map" data-label="worldMap">
+      <div class="map-head"><span data-text="mapTitle">AREA MAP</span><span>N ↑</span></div>
+      <canvas id="map" width="360" height="240" aria-hidden="true"></canvas>
+      <div class="map-foot"><span><i></i> Rover</span><span id="progress">0 / 3 stations</span></div>
+    </div>
+    <div class="controls" aria-label="Rover controls" data-label="controls">
+      <div class="keyboard"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-text="drive">Drive</span></div>
+      <div class="keyboard"><kbd>E</kbd><span data-text="openStation">Open station</span></div>
+      <button id="reset" title="Return to the starting point (R)" data-title="resetHint">↺ <span data-text="reset">Reset</span></button>
+    </div>
+    <div class="touch" aria-label="Touch controls" data-label="touch">
+      <button data-key="a" aria-label="Turn left" data-label="left">←</button>
+      <button data-key="w" aria-label="Drive forward" data-label="forward">↑</button>
+      <button data-key="s" aria-label="Reverse" data-label="reverse">↓</button>
+      <button data-key="d" aria-label="Turn right" data-label="right">→</button>
+    </div>
+    <button id="interact" class="primary interact" hidden></button>
+    <div id="portal" hidden>
+      <div class="portal-rings" aria-hidden="true"><span>✿</span></div>
+      <p role="status" data-text="entering">Entering the garden…</p>
+    </div>
+    <dialog id="station" aria-labelledby="station-title" data-lenis-prevent>
+      <button class="close" aria-label="Close" data-label="close">×</button>
+      <p id="station-label" class="eyebrow"></p>
+      <h2 id="station-title"></h2>
+      <div id="station-copy"></div>
+    </dialog>
+  </dialog>
+  <script type="module" src="./src/portfolio.js"></script>
+</body>
+</html>

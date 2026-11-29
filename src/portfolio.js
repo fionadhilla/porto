@@ -1,0 +1,100 @@
+import { setLanguage, translate } from './language.js';
+import { setupAnimations } from './animation.js';
+
+const splash = document.querySelector('.splash');
+let splashFinished = Promise.resolve();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  splash.hidden = false;
+  splashFinished = Promise.allSettled(splash.getAnimations().map(animation => animation.finished))
+    .then(() => splash.remove());
+} else {
+  splash.remove();
+}
+
+const languageSwitch = document.querySelector('#language');
+let language = 'en';
+try {
+  if (localStorage.getItem('portfolio-language') === 'id') language = 'id';
+} catch {
+  // The switch remains usable when storage is unavailable.
+}
+setLanguage(language);
+const lenis = setupAnimations(splashFinished);
+languageSwitch.addEventListener('click', () => {
+  language = language === 'en' ? 'id' : 'en';
+  setLanguage(language);
+  world?.preview();
+  try {
+    localStorage.setItem('portfolio-language', language);
+  } catch {
+    // Keep the selection for the current page.
+  }
+});
+
+const start = document.querySelector('#start');
+const exploration = document.querySelector('#exploration');
+const status = document.querySelector('#graphics-status');
+const portal = document.querySelector('#portal');
+const preview = document.querySelector('#garden-preview');
+let worldLoading;
+let world;
+let scrollPosition;
+
+function loadWorld() {
+  if (!worldLoading) {
+    worldLoading = import('./main.js')
+      .then(({ mountWorld }) => (world = mountWorld(preview)))
+      .catch(error => {
+        worldLoading = undefined;
+        throw error;
+      });
+  }
+  return worldLoading;
+}
+
+const previewObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  previewObserver.disconnect();
+  loadWorld().then(game => game.preview()).catch(() => {});
+});
+previewObserver.observe(preview);
+
+function portalAnimation() {
+  return Promise.allSettled(portal.getAnimations().map(animation => animation.finished));
+}
+
+start.addEventListener('click', async () => {
+  start.disabled = true;
+  status.hidden = true;
+  try {
+    scrollPosition = { left: window.scrollX, top: window.scrollY };
+    lenis.stop();
+    portal.hidden = false;
+    exploration.showModal();
+    document.documentElement.classList.add('exploring');
+    await Promise.all([loadWorld(), portalAnimation()]);
+    if (!exploration.open) return;
+    world.resume();
+    portal.classList.add('revealing');
+    await portalAnimation();
+  } catch {
+    if (exploration.open) exploration.close();
+    status.textContent = translate('error');
+    status.hidden = false;
+  } finally {
+    portal.hidden = true;
+    portal.classList.remove('revealing');
+    start.disabled = false;
+    if (!exploration.open) start.focus({ preventScroll: true });
+  }
+});
+
+document.querySelector('#exit-world').addEventListener('click', () => exploration.close());
+exploration.addEventListener('close', () => {
+  portal.hidden = true;
+  world?.pause();
+  document.documentElement.classList.remove('exploring');
+  lenis.start();
+  start.focus({ preventScroll: true });
+  window.scrollTo(scrollPosition);
+});
