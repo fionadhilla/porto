@@ -1,6 +1,7 @@
 import { setLanguage, translate } from './language.js';
 import { setupAnimations } from './animation.js';
 import './photos.js';
+import './guestbook.js';
 
 const splash = document.querySelector('.splash');
 let splashFinished = Promise.resolve();

@@ -138,6 +138,24 @@
         </ul>
       </div>
     </div>
+    <section class="guestbook" aria-labelledby="guestbook-title">
+      <div>
+        <h2 id="guestbook-title" data-text="guestbookTitle">Leave a comment</h2>
+        <p id="guestbook-note" data-text="guestbookNote">Your comment and display name will be public.</p>
+        <form id="guestbook-form" aria-describedby="guestbook-note">
+          <label for="comment-name" data-text="commentName">Display name (optional)</label>
+          <input id="comment-name" name="name" maxlength="50">
+          <label for="comment-message" data-text="commentMessage">Comment</label>
+          <textarea id="comment-message" name="message" maxlength="400" rows="4" required></textarea>
+          <button type="submit" class="primary" data-text="commentSend">Post comment</button>
+        </form>
+      </div>
+      <div>
+        <h3 data-text="recentComments">Recent comments</h3>
+        <p id="comment-status" role="status" data-text="commentsLoading">Loading comments…</p>
+        <ol id="comment-list" class="comment-list"></ol>
+      </div>
+    </section>
     <div class="footer-bottom">
       <span>Fionadhilla Gustriani</span>
       <a href="#atas"><span data-text="backToTop">Back to top</span> <span aria-hidden="true">↑</span></a>
