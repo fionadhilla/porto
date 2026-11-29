@@ -61,12 +61,20 @@ const status = document.querySelector('#graphics-status');
 const portal = document.querySelector('#portal');
 const music = document.querySelector('#garden-music');
 const musicToggle = document.querySelector('#garden-music-toggle');
+const stationChime = document.querySelector('#station-chime');
+const chimeRates = { about: 1, experience: 1.12, contact: 1.26 };
 music.volume = 0.55;
+stationChime.volume = 0.65;
+stationChime.preservesPitch = false;
 let musicEnabled = true;
 
 function setMusicEnabled(enabled) {
   musicEnabled = enabled;
   musicToggle.setAttribute('aria-pressed', String(enabled));
+  if (!enabled) {
+    music.pause();
+    stationChime.pause();
+  }
 }
 
 function playMusic() {
@@ -78,7 +86,13 @@ function playMusic() {
 musicToggle.addEventListener('click', () => {
   setMusicEnabled(!musicEnabled);
   if (musicEnabled) playMusic();
-  else music.pause();
+});
+
+exploration.addEventListener('stationopen', event => {
+  if (!musicEnabled) return;
+  stationChime.currentTime = 0;
+  stationChime.playbackRate = chimeRates[event.detail] ?? 1;
+  stationChime.play().catch(() => {});
 });
 
 const preview = document.querySelector('#garden-preview');
@@ -140,6 +154,8 @@ document.querySelector('#exit-world').addEventListener('click', () => exploratio
 exploration.addEventListener('close', () => {
   music.pause();
   music.currentTime = 0;
+  stationChime.pause();
+  stationChime.currentTime = 0;
   portal.hidden = true;
   world?.pause();
   document.documentElement.classList.remove('exploring');

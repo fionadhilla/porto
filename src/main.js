@@ -52,6 +52,7 @@ function openStation(station) {
   }
   keys.clear();
   dialog.showModal();
+  exploration.dispatchEvent(new CustomEvent('stationopen', { detail: station.name }));
   drawMap();
 }
 

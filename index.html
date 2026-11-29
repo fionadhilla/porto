@@ -145,8 +145,9 @@
   <dialog id="exploration" aria-label="3D exploration garden" data-label="garden">
     <div id="world" aria-hidden="true"></div>
     <button id="exit-world" class="primary" autofocus><span aria-hidden="true">←</span> <span class="button-label" data-text="back">Back to portfolio</span></button>
-    <button id="garden-music-toggle" class="primary" type="button" aria-pressed="true"><span aria-hidden="true">♫</span> <span class="button-label" data-text="music">Music</span></button>
+    <button id="garden-music-toggle" class="primary" type="button" aria-pressed="true"><span aria-hidden="true">♫</span> <span class="button-label" data-text="gardenAudio">Audio</span></button>
     <audio id="garden-music" src="./src/garden-theme.wav" preload="none" loop></audio>
+    <audio id="station-chime" src="./src/station-chime.wav" preload="none"></audio>
     <div class="map" aria-label="World map" data-label="worldMap">
       <div class="map-head"><span data-text="mapTitle">AREA MAP</span><span>N ↑</span></div>
       <canvas id="map" width="360" height="240" aria-hidden="true"></canvas>

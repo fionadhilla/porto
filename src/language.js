@@ -37,7 +37,7 @@ const messages = {
   contactDetail: ["For work or collaboration, reach out by email or LinkedIn. You can find my code and repositories on GitHub.", "Untuk membahas pekerjaan atau kolaborasi, hubungi saya lewat email atau LinkedIn. Kode dan repositori saya tersedia di GitHub."],
   garden: ["3D exploration garden", "Taman jelajah 3D"],
   back: ["Back to portfolio", "Kembali ke Portofolio"],
-  music: ["Music", "Musik"],
+  gardenAudio: ["Audio", "Suara"],
   worldMap: ["World map", "Peta dunia"],
   mapTitle: ["AREA MAP", "PETA WILAYAH"],
   controls: ["Rover controls", "Kontrol rover"],
