@@ -268,29 +268,114 @@ export function mountWorld(preview) {
     group.add(sign);
   }
 
-  stations.forEach((station, index) => {
+  const deckHeight = 0.495;
+  const tipDuration = 0.62;
+  const settleDuration = 0.32;
+  const fallDuration = tipDuration + settleDuration;
+  const fallingBounds = new THREE.Box3();
+  const impactAxis = new THREE.Vector3();
+  const structures = stations.map((station, index) => {
     const group = new THREE.Group();
     group.position.set(station.x, 0, station.z);
     scene.add(group);
     cylinder(group, '#a777ab', 0, 0.14, 0, 6.8, 7, 0.3);
     cylinder(group, station.color, 0, 0.31, 0, 6.3, 6.3, 0.09);
     cylinder(group, '#deb5d8', 0, 0.42, 0, 6, 6, 0.15);
+
+    const pivot = new THREE.Group();
+    pivot.position.y = deckHeight;
+    group.add(pivot);
+    const building = new THREE.Group();
+    building.position.y = -deckHeight;
+    pivot.add(building);
     if (index === 0) {
-      box(group, '#c76f9b', 0, 1.6, 0, 6, 2.4, 3.7);
-      box(group, station.color, 0, 3, 0, 6.5, 0.5, 4.2);
-      box(group, '#fff1e1', 0, 1.65, 1.88, 4.8, 1.1, 0.12);
+      box(building, '#c76f9b', 0, 1.6, 0, 6, 2.4, 3.7);
+      box(building, station.color, 0, 3, 0, 6.5, 0.5, 4.2);
+      box(building, '#fff1e1', 0, 1.65, 1.88, 4.8, 1.1, 0.12);
     } else if (index === 1) {
-      cylinder(group, '#ae93cf', 0, 1.45, 0, 3, 3, 2, 12);
-      const dome = mesh(group, new THREE.SphereGeometry(3.1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), station.color, 0, 2.45, 0);
+      cylinder(building, '#ae93cf', 0, 1.45, 0, 3, 3, 2, 12);
+      const dome = mesh(building, new THREE.SphereGeometry(3.1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), station.color, 0, 2.45, 0);
       dome.rotation.y = Math.PI / 8;
     } else {
-      cylinder(group, '#7fa89a', 0, 2.8, 0, 0.45, 1.1, 4.7);
-      mesh(group, new THREE.OctahedronGeometry(1.15), station.color, 0, 5.25, 0);
-      const ring = mesh(group, new THREE.TorusGeometry(1.85, 0.12, 6, 20), station.color, 0, 4.2, 0);
+      cylinder(building, '#7fa89a', 0, 2.8, 0, 0.45, 1.1, 4.7);
+      mesh(building, new THREE.OctahedronGeometry(1.15), station.color, 0, 5.25, 0);
+      const ring = mesh(building, new THREE.TorusGeometry(1.85, 0.12, 6, 20), station.color, 0, 4.2, 0);
       ring.rotation.x = Math.PI / 2;
     }
     stationSign(station, group);
+    const radius = [3.1, 3, 1.1][index];
+    const baseHeight = index === 0 ? 0.4 : 0.45;
+    return { station, pivot, radius, baseHeight, impact: null, collider: null, touching: false, push: null };
   });
+
+  function recoil(previousX, previousZ) {
+    vehicle.x = previousX;
+    vehicle.z = previousZ;
+    vehicle.speed *= -0.14;
+  }
+
+  function hitStructures(previousX, previousZ) {
+    const dx = vehicle.x - previousX;
+    const dz = vehicle.z - previousZ;
+    const distance = Math.hypot(dx, dz);
+    if (distance === 0) return;
+
+    for (const structure of structures) {
+      if (structure.collider) {
+        const { min, max } = structure.collider;
+        const nearestX = THREE.MathUtils.clamp(vehicle.x, min.x, max.x);
+        const nearestZ = THREE.MathUtils.clamp(vehicle.z, min.z, max.z);
+        const touching = Math.hypot(vehicle.x - nearestX, vehicle.z - nearestZ) <= 1.55;
+        const newContact = touching && !structure.touching;
+        structure.touching = touching;
+        if (!newContact) continue;
+        const strength = THREE.MathUtils.clamp(Math.abs(vehicle.speed) * 0.13, 0.35, 1.8);
+        structure.push = { x: dx / distance * strength, z: dz / distance * strength, progress: 0 };
+        recoil(previousX, previousZ);
+        return;
+      }
+      if (structure.impact) continue;
+      const { x, z } = structure.station;
+      if (Math.hypot(vehicle.x - x, vehicle.z - z) > structure.radius + 1.55) continue;
+      if ((x - previousX) * dx + (z - previousZ) * dz <= 0) continue;
+      const separation = Math.hypot(x - previousX, z - previousZ);
+      structure.impact = { x: (x - previousX) / separation, z: (z - previousZ) / separation, time: 0 };
+      structure.touching = true;
+      recoil(previousX, previousZ);
+      return;
+    }
+  }
+
+  function animateStructures(dt) {
+    for (const structure of structures) {
+      const { pivot, radius, baseHeight, impact, push, collider } = structure;
+      if (push) {
+        const next = Math.min(1, push.progress + dt / 0.32);
+        const shift = (1 - push.progress) ** 3 - (1 - next) ** 3;
+        impactAxis.set(push.x * shift, 0, push.z * shift);
+        pivot.position.add(impactAxis);
+        collider.translate(impactAxis);
+        push.progress = next;
+        if (next === 1) structure.push = null;
+      }
+      if (!impact || impact.time >= fallDuration) continue;
+      impact.time = Math.min(fallDuration, impact.time + dt);
+      const tip = Math.min(impact.time / tipDuration, 1);
+      const settle = Math.max(0, (impact.time - tipDuration) / settleDuration);
+      const rebound = Math.sin(Math.PI * settle) ** 2 * (1 - settle) * 0.13;
+      const angle = (0.18 * tip + 0.82 * tip ** 2) * Math.PI / 2 - rebound;
+      const hingeTravel = radius * (1 - Math.cos(angle));
+      const slide = hingeTravel + 0.35 * (1 - (1 - settle) ** 2);
+      pivot.position.set(impact.x * slide, deckHeight, impact.z * slide);
+      impactAxis.set(impact.z, 0, -impact.x);
+      pivot.setRotationFromAxisAngle(impactAxis, angle);
+      pivot.updateWorldMatrix(true, false);
+      fallingBounds.setFromObject(pivot, true);
+      const contactHeight = THREE.MathUtils.lerp(baseHeight, deckHeight, tip);
+      pivot.position.y += contactHeight - fallingBounds.min.y;
+      if (impact.time === fallDuration) structure.collider = new THREE.Box3().setFromObject(pivot, true);
+    }
+  }
 
   const rover = new THREE.Group();
   scene.add(rover);
@@ -340,6 +425,14 @@ export function mountWorld(preview) {
   function restart() {
     Object.assign(vehicle, spawn);
     keys.clear();
+    for (const structure of structures) {
+      structure.impact = null;
+      structure.collider = null;
+      structure.touching = false;
+      structure.push = null;
+      structure.pivot.position.set(0, deckHeight, 0);
+      structure.pivot.rotation.set(0, 0, 0);
+    }
   }
 
   reset.addEventListener('click', restart);
@@ -388,9 +481,12 @@ export function mountWorld(preview) {
       vehicle.speed = THREE.MathUtils.damp(vehicle.speed, throttle * (throttle < 0 ? 8 : 15), 4, dt);
       const direction = vehicle.speed < -0.25 ? -1 : 1;
       vehicle.heading += steer * direction * dt * 1.95;
+      const { x: previousX, z: previousZ } = vehicle;
       vehicle.x = THREE.MathUtils.clamp(vehicle.x + Math.sin(vehicle.heading) * vehicle.speed * dt, -bounds.x, bounds.x);
       vehicle.z = THREE.MathUtils.clamp(vehicle.z - Math.cos(vehicle.heading) * vehicle.speed * dt, -bounds.z, bounds.z);
+      hitStructures(previousX, previousZ);
     }
+    animateStructures(dt);
     rover.position.set(vehicle.x, 0, vehicle.z);
     rover.rotation.y = -vehicle.heading;
 
