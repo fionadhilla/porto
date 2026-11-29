@@ -22,6 +22,7 @@
       <a href="#tentang" data-text="about">About</a>
       <a href="#pengalaman" data-text="experience">Experience</a>
       <a href="#skill" data-text="skills">Skills</a>
+      <a href="#organisasi" data-text="organizations">Organizations</a>
       <a href="#kontak" data-text="contact">Contact</a>
     </nav>
     <button id="language" class="language-switch" role="switch" aria-checked="false" aria-label="Bahasa Indonesia">
@@ -43,21 +44,39 @@
       </div>
     </section>
     <section class="portfolio-section" id="tentang" aria-labelledby="tentang-title">
-      <h2 id="tentang-title" data-text="aboutMe">About me</h2>
+      <div class="about-heading">
+        <h2 id="tentang-title" data-text="aboutMe">About me</h2>
+        <div class="photo-gallery">
+          <div class="photo-stack" role="group" tabindex="0" aria-label="Photo gallery. Use the left and right arrow keys." data-label="photoGallery">
+            <img class="photo-card" data-depth="0" src="./src/photos/formal.png" alt="Formal portrait" data-alt="photoFormal" loading="lazy" decoding="async" style="--photo-focus:50% 40%">
+            <img class="photo-card" data-depth="1" src="./src/photos/hike.jpg" alt="Portrait on a hiking trail" data-alt="photoHike" loading="lazy" decoding="async" aria-hidden="true" style="--photo-focus:50% 94%">
+            <img class="photo-card" data-depth="2" src="./src/photos/outdoors.jpg" alt="Outdoor portrait" data-alt="photoOutdoors" loading="lazy" decoding="async" aria-hidden="true" style="--photo-focus:50% 79%">
+            <img class="photo-card" data-depth="3" src="./src/photos/cafe.jpg" alt="Café portrait" data-alt="photoCafe" loading="lazy" decoding="async" aria-hidden="true" style="--photo-focus:47% 50%">
+            <img class="photo-card" data-depth="4" src="./src/photos/bouquet.jpg" alt="Portrait with a bouquet" data-alt="photoBouquet" loading="lazy" decoding="async" aria-hidden="true" style="--photo-focus:50% 78%">
+            <img class="photo-card" data-depth="5" src="./src/photos/graduation.jpg" alt="Graduation portrait" data-alt="photoGraduation" loading="lazy" decoding="async" aria-hidden="true" style="--photo-focus:50% 76%">
+          </div>
+          <div class="photo-gallery-caption">
+            <span data-text="photoBrowse">Swipe or drag</span>
+            <span class="photo-count" role="status">1 / 6</span>
+          </div>
+        </div>
+      </div>
       <div class="section-content">
         <p data-text="bio">I’m Fionadhilla Gustriani, a Software Engineering graduate from Telkom University (2022–2026).</p>
-        <dl>
-          <dt data-text="teaching">Teaching Assistant · 2024–2026</dt>
-          <dd data-text="teachingDetail">Guided students in Informatics lab sessions, explained programming concepts, and helped troubleshoot technical issues.</dd>
-          <dt>Study Group Advanced Machine Learning · 2024–2026</dt>
-          <dd data-text="studyDetail">Explored machine learning and deep learning through discussions and collaborative projects.</dd>
-        </dl>
+        <p data-text="bioDevelopment">My experience spans front-end and full-stack development. I worked on features that help teams manage catering requests, budgets, and expense reporting. I also built interfaces that make the output of object detection models easier to monitor and visualize.</p>
+        <p data-text="bioTeaching">As a teaching assistant, I helped Informatics students work through programming exercises and troubleshoot problems during lab sessions. I also explored machine learning and deep learning through group projects at Computing Laboratory. I enjoy making technical ideas easier to understand, whether I’m building an interface or explaining how a piece of code works.</p>
       </div>
     </section>
     <section class="portfolio-section" id="pengalaman" aria-labelledby="pengalaman-title">
-      <h2 id="pengalaman-title" data-text="experience">Experience</h2>
+      <div class="experience-heading">
+        <h2 id="pengalaman-title" data-text="experience">Experience</h2>
+        <div class="experience-controls" hidden>
+          <button type="button" data-step="-1" data-label="previousExperience" aria-label="Previous experience" aria-disabled="true">←</button>
+          <button type="button" data-step="1" data-label="nextExperience" aria-label="Next experience">→</button>
+        </div>
+      </div>
       <div class="section-content">
-        <dl class="experience-list">
+        <dl class="experience-list" data-lenis-prevent-horizontal>
           <div class="portfolio-card">
             <dt>Full-Stack Developer · Universitas Pertamina · 2026</dt>
             <dd data-text="fullStack">Built features for catering requests, budget management, and expense reporting using React, TypeScript, Go, and PostgreSQL. Integrated REST APIs, SSO, and role-based access control.</dd>
@@ -88,7 +107,26 @@
         </dl>
       </div>
     </section>
-    <section class="portfolio-section" id="kontak" aria-labelledby="kontak-title">
+    <section class="portfolio-section" id="organisasi" aria-labelledby="organisasi-title">
+      <h2 id="organisasi-title" data-text="organizations">Organizations</h2>
+      <div class="section-content">
+        <dl class="organizations-list">
+          <div class="portfolio-card">
+            <dt>Computing Laboratory</dt>
+            <dd class="organization-role" data-text="studyRole">Advanced Machine Learning Study Group · 2024–2026</dd>
+            <dd data-text="studyDetail">Explored machine learning and deep learning through discussions and collaborative projects.</dd>
+          </div>
+          <div class="portfolio-card">
+            <dt>Informatics Laboratory</dt>
+            <dd class="organization-role" data-text="teaching">Teaching Assistant · 2024–2026</dd>
+            <dd data-text="teachingDetail">Guided students in Informatics lab sessions, explained programming concepts, and helped troubleshoot technical issues.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="kontak" aria-labelledby="kontak-title">
+    <div class="footer-contact">
       <h2 id="kontak-title" data-text="contact">Contact</h2>
       <div class="section-content">
         <p data-text="contactDetail">For work or collaboration, reach out by email or LinkedIn. You can find my code and repositories on GitHub.</p>
@@ -98,8 +136,12 @@
           <li><a href="https://github.com/fionadhilla">GitHub</a></li>
         </ul>
       </div>
-    </section>
-  </main>
+    </div>
+    <div class="footer-bottom">
+      <span>Fionadhilla Gustriani</span>
+      <a href="#atas"><span data-text="backToTop">Back to top</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
   <dialog id="exploration" aria-label="3D exploration garden" data-label="garden">
     <div id="world" aria-hidden="true"></div>
     <button id="exit-world" class="primary" autofocus><span aria-hidden="true">←</span> <span class="button-label" data-text="back">Back to portfolio</span></button>

@@ -3,15 +3,30 @@ const messages = {
   navigation: ["Portfolio navigation", "Navigasi portofolio"],
   about: ["About", "Tentang"],
   experience: ["Experience", "Pengalaman"],
+  previousExperience: ["Previous experience", "Pengalaman sebelumnya"],
+  nextExperience: ["Next experience", "Pengalaman berikutnya"],
   skills: ["Skills", "Skill"],
+  organizations: ["Organizations", "Organisasi"],
   contact: ["Contact", "Kontak"],
+  backToTop: ["Back to top", "Kembali ke atas"],
   intro: ["I’m a Software Engineering graduate with experience building web applications and integrating object detection models.", "Saya lulusan Rekayasa Perangkat Lunak dengan pengalaman membangun aplikasi web dan mengintegrasikan model deteksi objek."],
   explore: ["Start exploring", "Mulai Jelajah"],
   view: ["View profile", "Lihat profil"],
   aboutMe: ["About me", "Tentang saya"],
+  photoGallery: ["Photo gallery. Use the left and right arrow keys.", "Galeri foto. Gunakan tombol panah kiri dan kanan."],
+  photoBrowse: ["Swipe or drag", "Geser foto"],
+  photoFormal: ["Formal portrait", "Potret formal"],
+  photoGraduation: ["Graduation portrait", "Potret wisuda"],
+  photoBouquet: ["Portrait with a bouquet", "Potret dengan buket bunga"],
+  photoCafe: ["Café portrait", "Potret di kafe"],
+  photoOutdoors: ["Outdoor portrait", "Potret di luar ruangan"],
+  photoHike: ["Portrait on a hiking trail", "Potret di jalur pendakian"],
   bio: ["I’m Fionadhilla Gustriani, a Software Engineering graduate from Telkom University (2022–2026).", "Saya Fionadhilla Gustriani, lulusan S1 Rekayasa Perangkat Lunak dari Telkom University (2022–2026)."],
+  bioDevelopment: ["My experience spans front-end and full-stack development. I worked on features that help teams manage catering requests, budgets, and expense reporting. I also built interfaces that make the output of object detection models easier to monitor and visualize.", "Saya berpengalaman dalam pengembangan front-end dan full-stack. Saya mengembangkan fitur untuk membantu tim mengelola permintaan katering, anggaran, dan pelaporan pengeluaran. Saya juga membangun antarmuka agar hasil deteksi objek lebih mudah dipantau dan divisualisasikan."],
+  bioTeaching: ["As a teaching assistant, I helped Informatics students work through programming exercises and troubleshoot problems during lab sessions. I also explored machine learning and deep learning through group projects at Computing Laboratory. I enjoy making technical ideas easier to understand, whether I’m building an interface or explaining how a piece of code works.", "Sebagai asisten praktikum, saya mendampingi mahasiswa Informatika mengerjakan latihan pemrograman dan mengatasi kendala teknis saat praktikum. Saya juga mendalami machine learning dan deep learning melalui proyek kelompok di Computing Laboratory. Saya senang membuat konsep teknis lebih mudah dipahami, baik saat membangun antarmuka maupun saat menjelaskan cara kerja kode."],
   teaching: ["Teaching Assistant · 2024–2026", "Asisten Praktikum · 2024–2026"],
   teachingDetail: ["Guided students in Informatics lab sessions, explained programming concepts, and helped troubleshoot technical issues.", "Mendampingi mahasiswa dalam praktikum Informatika, menjelaskan konsep pemrograman, dan membantu memecahkan kendala teknis."],
+  studyRole: ["Advanced Machine Learning Study Group · 2024–2026", "Kelompok Studi Advanced Machine Learning · 2024–2026"],
   studyDetail: ["Explored machine learning and deep learning through discussions and collaborative projects.", "Mendalami machine learning dan deep learning melalui diskusi dan proyek bersama."],
   fullStack: ["Built features for catering requests, budget management, and expense reporting using React, TypeScript, Go, and PostgreSQL. Integrated REST APIs, SSO, and role-based access control.", "Mengembangkan fitur permintaan katering, pengelolaan anggaran, dan pertanggungjawaban pengeluaran dengan React, TypeScript, Go, dan PostgreSQL. Mengintegrasikan REST API, SSO, dan kontrol akses berbasis peran."],
   monitoring: ["Integrated 10 object detection models and built a responsive monitoring and visualization interface with JavaScript and HTML.", "Mengintegrasikan 10 model deteksi objek dan membangun antarmuka responsif untuk pemantauan serta visualisasi dengan JavaScript dan HTML."],
@@ -51,12 +66,13 @@ export function translate(key, values = {}) {
 
 export function setLanguage(language) {
   document.documentElement.lang = language;
-  for (const element of document.querySelectorAll('[data-text], [data-label], [data-title], [data-content]')) {
-    const { text, label, title, content } = element.dataset;
+  for (const element of document.querySelectorAll('[data-text], [data-label], [data-title], [data-content], [data-alt]')) {
+    const { text, label, title, content, alt } = element.dataset;
     if (text) element.textContent = translate(text);
     if (label) element.setAttribute('aria-label', translate(label));
     if (title) element.title = translate(title);
     if (content) element.content = translate(content);
+    if (alt) element.alt = translate(alt);
   }
   const toggle = document.querySelector('#language');
   toggle.setAttribute('aria-checked', String(language === 'id'));

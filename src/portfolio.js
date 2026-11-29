@@ -1,5 +1,6 @@
 import { setLanguage, translate } from './language.js';
 import { setupAnimations } from './animation.js';
+import './photos.js';
 
 const splash = document.querySelector('.splash');
 let splashFinished = Promise.resolve();
@@ -20,6 +21,29 @@ try {
 }
 setLanguage(language);
 const lenis = setupAnimations(splashFinished);
+
+const experienceList = document.querySelector('#pengalaman .experience-list');
+const experienceControls = document.querySelector('.experience-controls');
+const [previousExperience, nextExperience] = experienceControls.querySelectorAll('button');
+function updateExperienceControls() {
+  const remaining = experienceList.scrollWidth - experienceList.clientWidth - experienceList.scrollLeft;
+  previousExperience.setAttribute('aria-disabled', String(experienceList.scrollLeft < 2));
+  nextExperience.setAttribute('aria-disabled', String(remaining < 2));
+}
+experienceControls.hidden = false;
+experienceList.addEventListener('scroll', updateExperienceControls, { passive: true });
+new ResizeObserver(updateExperienceControls).observe(experienceList);
+for (const button of [previousExperience, nextExperience]) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const [first, second] = experienceList.children;
+    experienceList.scrollBy({
+      left: Number(button.dataset.step) * (second.offsetLeft - first.offsetLeft),
+      behavior: lenis.prefersReducedMotion ? 'instant' : 'smooth',
+    });
+  });
+}
+
 languageSwitch.addEventListener('click', () => {
   language = language === 'en' ? 'id' : 'en';
   setLanguage(language);

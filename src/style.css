@@ -64,6 +64,16 @@ dialog dd{margin:3px 0 0}
 .contact-links{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0;list-style:none}
 .contact-links a{display:inline-block;padding:8px 13px;border-radius:999px;background:#f3e1ed;color:var(--accent);font-weight:750}
 .contact-links a:hover{background:#edc9e2}
+.site-footer{padding:clamp(30px,5vw,56px) var(--gutter) 20px;background:#492740;color:#fff5fb}
+.footer-contact{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 36px}
+.footer-contact h2{font-size:clamp(36px,5vw,54px);line-height:1}
+.footer-contact .section-content{max-width:48ch}
+.footer-contact .contact-links{margin-top:14px}
+.footer-contact .contact-links a{background:#ffffff14;border:1px solid #fff5fb52;color:#fff5fb;text-decoration:none}
+.footer-contact .contact-links a:hover{background:#ffffff29}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid #fff5fb36;font-size:13px;color:#f1d7e7}
+.footer-bottom a{color:inherit;text-underline-offset:4px}
+.site-footer a:focus-visible{outline-color:#fff5fb}
 .top{background:#fff8fc;border-bottom:1px solid #ead2e3}
 .top nav{margin-left:auto}
 .language-switch{display:flex;align-items:center;gap:2px;border:1px solid #af669248;background:#f3e1ed;padding:3px;border-radius:999px;font-size:12px;font-weight:750}
@@ -80,14 +90,41 @@ nav a{color:inherit;text-decoration:none}
 .portfolio-section{padding:clamp(40px,7vw,90px) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px;border-bottom:1px solid #ead2e3}
 .portfolio-section:nth-of-type(odd){background:#f9ecf6}
 .portfolio-section h2{font-size:clamp(38px,5vw,66px);line-height:1}
+.photo-gallery{width:min(100%,250px);margin:22px auto 0}
+.photo-stack{position:relative;width:80%;aspect-ratio:4/5;margin:0 auto;touch-action:pan-y;user-select:none}
+.photo-card,.station-portrait{display:block;aspect-ratio:4/5;object-fit:cover;object-position:var(--photo-focus,50% 50%);border:5px solid #fff8fc;border-radius:16px;box-shadow:0 8px 24px #49274030}
+.photo-card{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transform:scale(.92)}
+.photo-card[data-depth="0"]{z-index:3;opacity:1;transform:none}
+.photo-card[data-depth="1"]{z-index:2;opacity:1;transform:translate(-10%,2%) rotate(-9deg) scale(.96)}
+.photo-card[data-depth="2"]{z-index:1;opacity:1;transform:translate(10%,2%) rotate(9deg) scale(.96)}
+.photo-stack{cursor:grab}
+.photo-stack:active{cursor:grabbing}
+.photo-stack:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:16px}
+.photo-gallery-caption{display:flex;justify-content:center;gap:10px;margin-top:16px;font-size:12px;color:#714761}
+.photo-count{white-space:nowrap}
+.station-portrait{float:right;width:clamp(86px,22vw,120px);margin:0 0 10px 16px}
+#station-copy h3{clear:both}
 .section-content{line-height:1.6;overflow-wrap:anywhere}
+.section-content p+p{margin-top:14px}
 .section-content dl{margin:0}
 .section-content p+dl{margin-top:16px}
 .section-content dt{color:var(--accent);font-weight:750}
 .section-content dd{margin:4px 0 0}
 .section-content dd+dt{margin-top:16px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
-.experience-list{display:grid;gap:12px}
+.experience-list,.organizations-list{display:grid;gap:12px}
+.organization-role{font-size:14px;font-weight:650;color:#714761}
+#pengalaman .experience-list{
+  grid-auto-flow:column;grid-auto-columns:min(82%,24rem);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding:6px 0 14px;scrollbar-width:none;
+}
+#pengalaman .experience-list::-webkit-scrollbar{display:none}
+#pengalaman .experience-list .portfolio-card{scroll-snap-align:start}
+.experience-controls{display:flex;gap:8px;margin-top:16px}
+.experience-controls button{width:40px;height:40px;border:1px solid #e1b8d2;border-radius:50%;background:#fff8fc;color:var(--accent);font-size:20px}
+.experience-controls button:not([aria-disabled="true"]):hover{background:#f3e1ed}
+.experience-controls button[aria-disabled="true"]{opacity:.4;cursor:default}
 .portfolio-card{padding:18px 20px;border:1px solid #ead2e3;border-radius:16px;background:#fff8fc;box-shadow:0 4px 14px #7044660c}
 .experience-list .portfolio-card{border-inline-start:3px solid #ce8eb5}
 #station .portfolio-card{padding:10px 12px}
@@ -131,6 +168,8 @@ nav a{color:inherit;text-decoration:none}
   .keyboard{display:none}
 }
 @media(max-width:650px){
+  .experience-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .experience-controls{margin-top:0}
   .intro{padding-bottom:clamp(190px,52vw,285px)}
   #garden-preview{top:auto;height:56%}
   .intro::before{background:linear-gradient(180deg,#fff0f7 37%,#fff0f7f0 47%,transparent 75%)}

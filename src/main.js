@@ -3,7 +3,7 @@ import { translate } from './language.js';
 
 const stations = [
   { name: 'experience', label: 'studio', sections: ['pengalaman'], x: 20, z: -14, color: '#e879aa' },
-  { name: 'about', label: 'observatory', sections: ['tentang', 'skill'], x: -24, z: -25, color: '#9f83db' },
+  { name: 'about', label: 'observatory', sections: ['tentang', 'skill', 'organisasi'], x: -24, z: -25, color: '#9f83db' },
   { name: 'contact', label: 'tower', sections: ['kontak'], x: 29, z: 20, color: '#72b8a3' },
 ];
 
@@ -33,13 +33,22 @@ function openStation(station) {
   document.querySelector('#station-title').textContent = translate(station.name);
   const copy = document.querySelector('#station-copy');
   copy.replaceChildren();
-  for (const section of station.sections) {
-    if (section === 'skill') {
+  for (const [index, section] of station.sections.entries()) {
+    const content = document.getElementById(section);
+    if (index > 0) {
       const heading = document.createElement('h3');
-      heading.textContent = translate('skills');
+      heading.textContent = content.querySelector('h2').textContent;
       copy.append(heading);
     }
-    copy.append(document.querySelector(`#${section} .section-content`).cloneNode(true));
+    const details = content.querySelector('.section-content').cloneNode(true);
+    if (section === 'tentang') {
+      const portrait = content.querySelector('.photo-card').cloneNode();
+      portrait.className = 'station-portrait';
+      portrait.removeAttribute('data-depth');
+      portrait.removeAttribute('aria-hidden');
+      details.prepend(portrait);
+    }
+    copy.append(details);
   }
   keys.clear();
   dialog.showModal();
@@ -47,6 +56,21 @@ function openStation(station) {
 }
 
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+
+function isStationBackdrop(event) {
+  if (event.target !== dialog) return false;
+  const { left, right, top, bottom } = dialog.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+}
+
+let pressedOnBackdrop = false;
+dialog.addEventListener('pointerdown', event => {
+  pressedOnBackdrop = isStationBackdrop(event);
+});
+dialog.addEventListener('click', event => {
+  if (pressedOnBackdrop && isStationBackdrop(event)) dialog.close();
+  pressedOnBackdrop = false;
+});
 
 function drawMap() {
   const ctx = mapContext;
