@@ -33,9 +33,76 @@ function updateExperienceControls() {
 experienceControls.hidden = false;
 experienceList.addEventListener('scroll', updateExperienceControls, { passive: true });
 new ResizeObserver(updateExperienceControls).observe(experienceList);
+
+let experienceDrag;
+let experienceFrame;
+
+function stopExperienceDrag() {
+  if (experienceFrame !== undefined) cancelAnimationFrame(experienceFrame);
+  experienceFrame = undefined;
+  experienceDrag = undefined;
+  experienceList.classList.remove('is-dragging', 'is-settling');
+}
+
+function followExperienceDrag(time) {
+  experienceFrame = undefined;
+  const drag = experienceDrag;
+  if (!drag) return;
+  const distance = drag.target - drag.position;
+  const elapsed = Math.min(32, Math.max(1, time - drag.lastFrame));
+  drag.lastFrame = time;
+  if (lenis.prefersReducedMotion || Math.abs(distance) < 0.5) {
+    drag.position = drag.target;
+    experienceList.scrollLeft = drag.position;
+    if (drag.settling) stopExperienceDrag();
+    return;
+  }
+  const timeConstant = drag.settling ? 45 : 18;
+  drag.position += distance * -Math.expm1(-elapsed / timeConstant);
+  experienceList.scrollLeft = drag.position;
+  experienceFrame = requestAnimationFrame(followExperienceDrag);
+}
+
+function scheduleExperienceDrag() {
+  if (experienceFrame !== undefined) return;
+  experienceDrag.lastFrame = performance.now();
+  experienceFrame = requestAnimationFrame(followExperienceDrag);
+}
+
+experienceList.addEventListener('pointerdown', event => {
+  if (experienceDrag?.settling) stopExperienceDrag();
+  if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a, button')) return;
+  if (experienceList.scrollWidth <= experienceList.clientWidth) return;
+  event.preventDefault();
+  const left = experienceList.scrollLeft;
+  experienceDrag = { pointerId: event.pointerId, x: event.clientX, left, position: left, target: left, settling: false };
+  experienceList.setPointerCapture(event.pointerId);
+  experienceList.classList.add('is-dragging');
+});
+experienceList.addEventListener('pointermove', event => {
+  if (!experienceDrag || experienceDrag.settling || experienceDrag.pointerId !== event.pointerId) return;
+  const max = experienceList.scrollWidth - experienceList.clientWidth;
+  const requested = experienceDrag.left + experienceDrag.x - event.clientX;
+  experienceDrag.target = Math.max(0, Math.min(requested, max));
+  scheduleExperienceDrag();
+});
+experienceList.addEventListener('lostpointercapture', event => {
+  if (!experienceDrag || experienceDrag.settling || experienceDrag.pointerId !== event.pointerId) return;
+  const { target } = experienceDrag;
+  const max = experienceList.scrollWidth - experienceList.clientWidth;
+  const startOffset = experienceList.firstElementChild.offsetLeft;
+  const stops = [...experienceList.children].map(card => Math.min(max, card.offsetLeft - startOffset));
+  const nearest = stops.reduce((best, stop) => Math.abs(stop - target) < Math.abs(best - target) ? stop : best);
+  experienceDrag.target = nearest;
+  experienceDrag.settling = true;
+  experienceList.classList.replace('is-dragging', 'is-settling');
+  scheduleExperienceDrag();
+});
+
 for (const button of [previousExperience, nextExperience]) {
   button.addEventListener('click', () => {
     if (button.getAttribute('aria-disabled') === 'true') return;
+    if (experienceDrag?.settling) stopExperienceDrag();
     const [first, second] = experienceList.children;
     experienceList.scrollBy({
       left: Number(button.dataset.step) * (second.offsetLeft - first.offsetLeft),

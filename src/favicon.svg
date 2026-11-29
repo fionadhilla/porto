@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <circle cx="32" cy="32" r="30" fill="#9e326c"/>
-  <g fill="#fff6fa">
-    <circle cx="32" cy="22" r="8"/>
-    <circle cx="41.5" cy="29" r="8"/>
-    <circle cx="38" cy="40" r="8"/>
-    <circle cx="26" cy="40" r="8"/>
-    <circle cx="22.5" cy="29" r="8"/>
-  </g>
-  <circle cx="32" cy="32" r="5" fill="#9e326c"/>
+  <defs>
+    <path id="bloom" d="M0-5C-8-14 8-14 0-5 7-15 13-4 5-2 15-2 12 10 3 5 8 14-7 14-3 5-12 10-15-2-5-2-13-4-7-15 0-5Z"/>
+  </defs>
+  <path d="M13 49c12-1 20-8 24-17 3-7 7-10 13-13M25 44c2-8 0-13-5-17m15 9c8 1 12-1 16-6" fill="none" stroke="#f6a9cc" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="51" cy="30" r="2.7" fill="#f6a9cc"/>
+  <use href="#bloom" transform="translate(23 27) scale(1.13)" fill="#fff6fa"/>
+  <use href="#bloom" transform="translate(44 18) rotate(23) scale(.73)" fill="#ffd5e9"/>
+  <path d="M23 24v6m-3-3h6m18-11v4m-2-2h4" stroke="#aa477e" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="23" cy="27" r="1.6" fill="#eab966"/>
+  <circle cx="44" cy="18" r="1.2" fill="#eab966"/>
 </svg>
